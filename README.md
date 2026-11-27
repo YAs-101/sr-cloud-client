@@ -2,7 +2,11 @@
 
 把 [云·星穹铁道](https://sr.mihoyo.com/cloud/) 网页版变成**双击就开的独立窗口**：没有地址栏、没有标签栏、没有浏览器菜单，鼠标锁定和键盘锁定**不弹权限框**，切出去再回来不掉帧。
 
-> **一个字安装**：下载 ZIP → 解压 → 双击 `Install-SrCloud.cmd` → 桌面出现图标。
+[![release](https://img.shields.io/github/v/release/YAs-101/sr-cloud-client?label=release)](https://github.com/YAs-101/sr-cloud-client/releases/latest)
+[![license](https://img.shields.io/github/license/YAs-101/sr-cloud-client)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)](#安装)
+
+> **一个字安装**：[下载 ZIP](https://github.com/YAs-101/sr-cloud-client/releases/latest) → 解压 → 双击 `Install-SrCloud.cmd` → 桌面出现图标。
 > 不需要管理员权限，不写注册表（除了一个 GPU 偏好项），装到 `%LOCALAPPDATA%\SrCloud`。
 
 ![独立窗口](screenshots/window.png)
@@ -47,17 +51,21 @@
 - WebGL：`ANGLE (NVIDIA GeForce RTX 3060 Laptop GPU, D3D11)`，`webgl2: true`
 - 解码：H.264 / **H.265(HEVC)** / VP9 / AV1 全部 `probably`；`MediaSource.isTypeSupported('hvc1...')` → true
 - 窗口被全屏盖住：rAF 仍 165fps
+- 单实例：重复双击只亮已有窗口；**普通浏览器标签页标题相同时也不会被误抓**
+- 安装 → 卸载 → 再安装 往返测试通过，无残留
 
 ## 安装
 
-**要求**：Windows 10/11 + Microsoft Edge（系统自带）。可选 Python 3 + Pillow 用于自动抓官方图标，没有就用手里的备用图标。
+**要求**：Windows 10/11 + Microsoft Edge（系统自带）。可选 Python 3 + Pillow 用于自动抓官方图标，没有就用 `assets\` 里的备用图标。
 
 ```
-1. 下载这个仓库（Code → Download ZIP）并解压
+1. 到 Releases 下载 ZIP（或 Code → Download ZIP）并解压
 2. 双击 Install-SrCloud.cmd
 3. 桌面 / 开始菜单出现「云·星穹铁道」和「云·星穹铁道（全屏）」
 ```
 
+> 如果你是从 GitHub 网页下载的 ZIP，Windows 会给文件打上"来自网络"标记。
+> 首次运行 PowerShell 脚本可能提示无法加载；右键 ZIP → 属性 → 勾选"解除锁定"再解压即可。
 首次启动需要登录一次米哈游通行证（短信或密码），之后免登录。
 
 ### 安装参数
