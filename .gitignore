@@ -1,0 +1,15 @@
+# Runtime artifacts that must never be committed
+SrCloud.ico
+SrCloud-256.png
+EdgeProfile/
+*.log
+*.tmp
+*.bak
+*.user
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Keep the bundled fallback icon in assets/
+!assets/SrCloud.ico
+!assets/SrCloud-256.png
